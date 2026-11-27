@@ -1,0 +1,14 @@
+.env
+*.db
+*.sqlite3
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+generated_audio/
+*.db-shm
+*.db-wal
+storage/
+*.db-shm
+*.db-wal
+storage/

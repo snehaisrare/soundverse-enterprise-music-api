@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Soundverse Enterprise API — Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-4xl w-full grid md:grid-cols-2 gap-8">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+      <h1 class="text-xl font-bold text-indigo-400 mb-1">Soundverse Enterprise API</h1>
+      <p class="text-sm text-slate-400 mb-6">Create a developer account</p>
+      {% if error %}
+      <div class="bg-red-950 border border-red-700 text-red-200 px-3 py-2 rounded mb-4 text-sm">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="/signup" class="space-y-4">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Organization Name (letters, numbers & spaces)</label>
+          <input name="org_name" value="{{ org_name or '' }}" required pattern="[A-Za-z0-9 ]{2,60}" title="2 to 60 letters, numbers, or spaces only" placeholder="Acme Studio" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Work Email</label>
+          <input type="email" name="email" value="{{ email or '' }}" required placeholder="dev@acme.com" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Password (8+ characters, including 1 special character)</label>
+          <input type="password" name="password" required minlength="8" placeholder="Acme@123" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Initial Plan</label>
+          <select name="plan" class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm">
+            <option value="sandbox" {% if plan == 'sandbox' %}selected{% endif %}>Sandbox (0 credits, test keys only)</option>
+            <option value="starter" {% if not plan or plan == 'starter' %}selected{% endif %}>Starter (200 credits/mo, 3 parallel)</option>
+            <option value="growth" {% if plan == 'growth' %}selected{% endif %}>Growth (2,000 credits/mo, 10 parallel)</option>
+          </select>
+        </div>
+        <button class="w-full bg-indigo-600 hover:bg-indigo-500 font-medium py-2 rounded text-sm">Create Account</button>
+      </form>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-between">
+      <div>
+        <h2 class="text-xl font-bold mb-1">Log In</h2>
+        <p class="text-sm text-slate-400 mb-6">Access your API keys, usage ledger, and docs</p>
+        <form method="post" action="/login" class="space-y-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Email</label>
+            <input type="email" name="email" required class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Password</label>
+            <input type="password" name="password" required class="w-full bg-slate-800 border border-slate-700 rounded px-3 py-2 text-sm" />
+          </div>
+          <button class="w-full bg-slate-700 hover:bg-slate-600 font-medium py-2 rounded text-sm">Sign In</button>
+        </form>
+      </div>
+      <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400">
+        Interactive OpenAPI Docs available at <a href="/docs" class="text-indigo-400 underline">/docs</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
