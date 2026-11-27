@@ -2,12 +2,12 @@
 
 A multi-tenant B2B music generation API and self-serve developer control plane built with FastAPI. It provides scoped API key lifecycle management, concurrency-safe credit metering backed by an append-only ledger, asynchronous generation workers, replay-safe webhooks, and a live developer dashboard.
 
-* **Walkthrough Demo:** [Paste your Loom link here]
+* **Walkthrough Demo:** [https://www.loom.com/share/19cfc599e6d34ebf93496f96d4c45f17]
 
 ## Quickstart (Setup, Run & Test)
 
-    git clone <your-repo-url>
-    cd <your-repo-folder>
+    git clone <https://github.com/snehaisrare/soundverse-enterprise-music-api.git>
+    cd <soundverse-enterprise-music-api>
     python -m venv .venv
     source .venv/bin/activate        # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
